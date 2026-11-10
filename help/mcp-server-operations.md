@@ -21,15 +21,15 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 1cdb28422994b772a0fa430e213facaf26817952
+source-git-commit: 3e6e6ecbd10bb38c347bae82bc5acba7cda40f79
 workflow-type: tm+mt
-source-wordcount: '260'
+source-wordcount: '257'
 ht-degree: 0%
 ---
 
-# [!DNL Marketo Engage] des opérations MCP
+# [!DNL Marketo Engage] opérations MCP
 
-Le serveur MCP [!DNL Marketo Engage] prend en charge 182 opérations relatives à la gestion des ressources, aux données de prospect et à l’automatisation des campagnes.
+Le serveur MCP [!DNL Marketo Engage] prend en charge 182 opérations pour la gestion des ressources, les données de prospect et l’automatisation des campagnes.
 
 
 
@@ -39,23 +39,23 @@ Vous pouvez découvrir les opérations disponibles par l’intermédiaire de vot
 
 Si votre connexion expose les outils de détection, utilisez les invites suivantes :
 
-* « Utilisez l’outil de `list_tool_categories` MCP de Marketo pour répertorier les catégories d’opérations disponibles. »
-* « Utilisez l’outil de `search_tools` MCP de Marketo pour rechercher les opérations permettant de gérer les campagnes intelligentes. »
+* « Utilisez l’outil Marketo MCP `list_tool_categories` pour répertorier les catégories d’opérations disponibles. »
+* « Utilisez l’outil Marketo MCP `search_tools` pour rechercher les opérations de gestion des campagnes intelligentes. »
 
-Remplacez la tâche de la deuxième invite par l’opération dont vous avez besoin. Si les outils de découverte ne sont pas exposés, demandez à votre assistant d’IA de répertorier les outils disponibles à partir du serveur MCP [!DNL Marketo].
+Remplacez la tâche de la deuxième invite par l’opération dont vous avez besoin. Si les outils de découverte ne sont pas exposés, demandez à votre assistant AI de répertorier les outils disponibles à partir du serveur MCP [!DNL Marketo].
 
 Les résultats reflètent les autorisations et la disponibilité des fonctionnalités de votre connexion. Ils décrivent les outils MCP disponibles, et non l’API REST [!DNL Marketo] complète.
 
-Pour les connexions qui utilisent des informations d’identification client [!DNL Marketo], les fonctionnalités suivantes ne sont pas prises en charge :
+Pour les connexions qui utilisent les informations d&#39;identification du client [!DNL Marketo], les fonctionnalités suivantes ne sont pas prises en charge :
 
 * Outils SMS
 * Outils de notification push
 * Message in-app et outils de programme in-app
 * Planification de campagnes intelligentes avec `schedule_smart_campaign`
-* Outils de gestion des utilisateurs et de service en bloc
+* Outils de gestion des utilisateurs
 
-L’opération `schedule_campaign` est prise en charge pour les connexions avec les informations d’identification du client.
+L’opération `schedule_campaign` est prise en charge pour les connexions d’informations d’identification client.
 
 Les opérations disponibles dépendent de vos autorisations d’utilisateur de l’API, des fonctionnalités activées pour votre instance [!DNL Marketo] et des restrictions de votre client MCP. Certaines opérations qui modifient ou suppriment des données nécessitent une confirmation et un accès supplémentaire. La prise en charge d’une catégorie n’implique pas l’accès à tous les points d’entrée REST.
 
-Pour obtenir des instructions sur la connexion et des exemples d’invites, voir la page [Serveur MCP](mcp-server.md#available-operations). Pour plus d’informations sur la façon dont les données sont gérées avec [!DNL Marketo] AI et le serveur MCP [!DNL Marketo Engage], consultez la page [Informations sur les données](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/marketo-ai/data-information).
+Pour obtenir des instructions sur la connexion et des exemples d’invites, consultez la page [Serveur MCP](mcp-server.md#available-operations). Pour plus d’informations sur la façon dont les données sont traitées avec l’IA [!DNL Marketo] et le serveur MCP [!DNL Marketo Engage], consultez la page [Informations sur les données](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/marketo-ai/data-information).
