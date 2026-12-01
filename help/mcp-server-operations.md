@@ -219,4 +219,4 @@ Signalez les événements non correspondants et le seuil de réponse ; les envoi
 
 Les champs actuels et le nombre de listes dynamiques n’établissent pas le statut passé. Utiliser les activités conservées pour l’historique. Les événements de liste statique n’établissent pas l’historique d’abonnement à la liste dynamique et les événements manquants ne prouvent pas qu’une interaction ne s’est jamais produite.
 
-Pour plus d’informations sur la façon dont les données sont traitées avec l’IA [!DNL Marketo] et le serveur MCP [!DNL Marketo Engage], voir [Informations sur les données](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information).
+Pour plus d’informations sur la façon dont les données sont traitées avec l’IA [!DNL Marketo] et le serveur MCP [!DNL Marketo Engage], voir [Informations sur les données](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/marketo-ai/data-information).
