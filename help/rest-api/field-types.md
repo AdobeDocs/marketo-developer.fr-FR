@@ -27,22 +27,22 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
 workflow-type: tm+mt
-source-wordcount: '371'
-ht-degree: 8%
+source-wordcount: '473'
+ht-degree: 6%
 ---
 # Types de champs
 
-Le tableau suivant décrit les types de champs disponibles dans Marketo. Pour plus d’informations, consultez le [glossaire des types de champs personnalisés](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary) et les [limites des champs Marketo par type de champ](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613).
+Le tableau suivant décrit les types de champs disponibles dans Marketo. Pour plus d&#39;informations, consultez le glossaire des [limites de champs personnalisés](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary) et [limites de champs Marketo par type de champ](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613).
 
 | Type de champ | Description | Exemple |
 | --- | --- | --- |
-| Datetime | Utilisé pour saisir une date et une heure. Suit le format [W3C](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). Il est recommandé d’inclure le décalage du fuseau horaire. Date d’achèvement plus heures et minutes : AAAA-MM-JJThh:mm:ssTZD où TZD est « +hh:mm » ou « -hh:mm » Remarque : certaines API de ressources renvoient « Z+0000 » en tant que TZD pour `updatedAt` et `createdAt`. | 2010-05-:41:32-05:00 |
+| Datetime | Utilisé pour saisir une date et une heure. Suit le format [W3C](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). Il est recommandé d’inclure le décalage du fuseau horaire. Date complète plus heures et minutes : AAAA-MM-JJThh:mm:ssTZD où TZD est « +hh:mm » ou « -hh:mm » Remarque : certaines API de ressources renvoient « Z+0000 » au format TZD pour `updatedAt` et `createdAt`. | 2010-05-07T15:41:32-05:00 |
 | E-mail | Un champ de chaîne qui accepte les adresses e-mail | <example@example.com> |
 | Flottante | Champ numérique contenant des nombres réels et pouvant utiliser une décimale. | 10,4 |
 | Nombre entier | Nombre entier | 10 |
-| Formule | Champs dont les valeurs sont générées en manipulant les données d’autres champs présents sur un enregistrement de prospect. Elles ne sont pas exportées et ne peuvent pas être utilisées dans des campagnes intelligentes. | Voir cet [article](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
+| Formule | Champs dont les valeurs sont générées en manipulant les données d’autres champs présents sur un enregistrement de prospect. Elles ne sont pas exportées et ne peuvent pas être utilisées dans des campagnes intelligentes. | Voir cet [article](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
 | Pourcentage | Un pourcentage exprimé sous la forme d’un entier | 30 |
 | URL | Champ de texte qui limite la saisie aux URL, y compris le protocole de l’URL. | <http://example.com/> |
 | Téléphone | Numéro de téléphone | 111-111-1111 |
@@ -53,3 +53,8 @@ Le tableau suivant décrit les types de champs disponibles dans Marketo. Pour pl
 | Devise | Champ flottant représentant le type de devise par défaut sélectionné pour l’abonnement Marketo | 10,40 |
 | Date | Utilisé pour la date. Suit le format W3C. | 2010-05-07 |
 | Référence | Champ de chaîne contenant une clé vers un autre enregistrement (clé étrangère). | Contact de la société |
+
+Les valeurs Date et DateTime doivent être comprises entre `1000-01-01` et `9999-12-31`.
+La plage DateTime incluse est comprise entre `1000-01-01T00:00:00` et `9999-12-31T23:59:59`, après la conversion en Amérique/Chicago. Les valeurs de date ne sont pas converties selon le fuseau horaire.
+
+Lors des écritures du service d’objet direct, les valeurs Date et DateTime en forme d’ISO en dehors de cette plage sont ignorées. Les mises à jour conservent la valeur existante et les créations utilisent la valeur par défaut normale. D’autres valeurs incorrectes conservent leur gestion existante. L&#39;envoi de `null` explicite définit uniquement cet attribut sur SQL `NULL` et ne supprime pas l&#39;enregistrement. Pour les écritures MktSync, les valeurs Date et DateTime hors plage sont envoyées comme `null` explicites.
