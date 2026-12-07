@@ -21,16 +21,16 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
+source-wordcount: '1738'
 ht-degree: 0%
 ---
 # Activités
 
 Marketo prend en charge de nombreux types d’activités liés aux enregistrements de prospect. Presque chaque modification, action ou étape de flux est enregistrée dans le journal d’activité d’un prospect. Vous pouvez récupérer ces activités par le biais de l’API ou les utiliser dans les filtres et triggers de liste dynamique et de campagne intelligente.
 
-Chaque activité possède un `id` unique et se connecte à un enregistrement de prospect via `leadId`, qui correspond au champ d’ID de l’enregistrement. Chaque activité possède également un `activityDate`.
+Chaque activité possède un `id` unique et se connecte à un enregistrement de prospect via `leadId`, qui correspond au champ d’ID de l’enregistrement. Chaque activité comporte également un `activityDate`.
 
 Les types d’activité disponibles varient selon l’abonnement. Chaque type possède sa propre définition. La signification de `primaryAttributeValueId` et `primaryAttributeValue` dépend du type d’activité.
 
@@ -40,7 +40,7 @@ La plupart des activités seront purgées après un certain temps.
 
 ## Décrire
 
-Utilisez le point d’entrée [Get Activity Types](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET) pour récupérer les types d’activité disponibles et leurs définitions pour une instance.
+Utilisez le point d’entrée [Obtenir les types d’activité](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET) pour récupérer les types d’activité disponibles et leurs définitions pour une instance.
 
 ```
 GET /rest/v1/activities/types.json
@@ -95,18 +95,18 @@ La réponse définit également chaque attribut possible pour le type d’activi
 
 ## Requête
 
-Utilisez le point d’entrée [Obtenir les activités de prospect](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) pour récupérer les activités. Tout d’abord, récupérez un jeton de pagination pour la date et l’heure auxquelles la récupération de l’activité doit commencer. Transmettez ce jeton dans le paramètre de requête `nextPageToken`.
+Utilisez le point d’entrée [Obtenir les activités de lead](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) pour récupérer les activités. Tout d’abord, récupérez un jeton de pagination pour la date et l’heure auxquelles la récupération de l’activité doit commencer. Transmettez ce jeton dans le paramètre de requête `nextPageToken`.
 
-Transmettez jusqu’à dix identifiants de type d’activité sous la forme d’une liste séparée par des virgules dans le paramètre de requête `activityTypeIds`.
+Transmettez jusqu&#39;à dix identifiants de type d&#39;activité sous forme de liste séparée par des virgules dans le paramètre de requête `activityTypeIds`.
 
 Vous pouvez éventuellement affiner la requête avec l’un des paramètres suivants :
 
-- `listId` limite les résultats aux enregistrements d’une liste statique spécifique.
+- `listId` limite les résultats aux enregistrements d&#39;une liste statique spécifique.
 - `leadIds` limite les résultats aux activités pour un maximum de 30 prospects, fournis sous forme de liste séparée par des virgules.
 
 >[!CAUTION]
 >
->À compter du 30/12/2026, les appels aux points d’entrée `Get Lead Activities` et `Get Lead Changes` qui incluent le paramètre `listId` échoueront (code d’erreur 1003) si les listes cibles contiennent 10 000 prospects ou plus. Pour éviter toute interruption de service, assurez-vous que la portée des appels est correctement définie pour éviter cette limite. Voir le [&#x200B; Guide de migration &#x200B;](migration.md).
+>À compter du 30 décembre 2026, les appels aux points d’entrée `Get Lead Activities` et `Get Lead Changes` qui incluent le paramètre `listId` échoueront (code d’erreur 1003) si les listes cibles contiennent 10 000 prospects ou plus. Pour éviter toute interruption de service, assurez-vous que la portée des appels est correctement définie pour éviter cette limite. Voir le [guide de migration](migration.md).
 
 ```
 GET /rest/v1/activities.json?activityTypeIds=1&nextPageToken=WQV2VQVPPCKHC6AQYVK7JDSA3I3LCWXH3Y6IIZ7YSGQLXHCPVE5Q====
@@ -154,24 +154,24 @@ GET /rest/v1/activities.json?activityTypeIds=1&nextPageToken=WQV2VQVPPCKHC6AQYVK
 }
 ```
 
-Pour le premier appel, utilisez l’API Get Paging Token pour obtenir des `nextPageToken`. Pour chaque appel suivant, transmettez le `nextPageToken` renvoyé par la réponse précédente. Ce point d’entrée renvoie toujours `nextPageToken`.
+Pour le premier appel, utilisez l’API Get Paging Token pour obtenir `nextPageToken`. Pour chaque appel suivant, transmettez le `nextPageToken` renvoyé par la réponse précédente. Ce point d’entrée renvoie toujours `nextPageToken`.
 
-Si `moreResult` est vrai, d’autres résultats sont disponibles. Continuez à appeler le point d’entrée avec la `nextPageToken` renvoyée jusqu’à ce que `moreResult` soit false.
+Si `moreResult` est vrai, d&#39;autres résultats sont disponibles. Continuez à appeler le point d’entrée avec le `nextPageToken` renvoyé jusqu’à ce que `moreResult` ait la valeur false.
 
-L’API peut renvoyer moins de 300 éléments d’activité tout en définissant `moreResult` sur true. Dans ce cas, incluez le `nextPageToken` renvoyé dans un autre appel pour récupérer des activités plus récentes.
+L’API peut renvoyer moins de 300 éléments d’activité tout en définissant `moreResult` sur « true ». Dans ce cas, incluez le `nextPageToken` renvoyé dans un autre appel pour récupérer des activités plus récentes.
 
 Dans chaque élément du tableau de résultats, l’attribut de chaîne `marketoGUID` remplace l’attribut entier `id` en tant qu’identifiant unique.
 
 ### Modifications de la valeur des données
 
-Utilisez le point d’entrée [Obtenir les modifications du prospect](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) pour récupérer les enregistrements de modification de la valeur des données pour les champs de prospect. Son interface diffère de l’API Get Lead Activities de deux façons :
+Utilisez le point d’entrée [Obtenir les modifications du prospect](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) pour récupérer les enregistrements de modification de la valeur des données pour les champs du prospect. Son interface diffère de l’API Get Lead Activities de deux façons :
 
 - Le point d’entrée ne comporte aucun paramètre `activityTypeIds`, car il renvoie uniquement les activités Modification de la valeur des données et Nouveau prospect.
 - Le paramètre de requête `fields` obligatoire accepte une liste de champs séparés par des virgules dont vous souhaitez récupérer les modifications.
 
 >[!CAUTION]
 >
->À compter du 30/12/2026, les appels aux points d’entrée `Get Lead Activities` et `Get Lead Changes` qui incluent le paramètre `listId` échoueront (code d’erreur 1003) si les listes cibles contiennent 10 000 prospects ou plus. Pour éviter toute interruption de service, assurez-vous que la portée des appels est correctement définie pour éviter cette limite. Voir le [&#x200B; Guide de migration &#x200B;](migration.md).
+>À compter du 30 décembre 2026, les appels aux points d’entrée `Get Lead Activities` et `Get Lead Changes` qui incluent le paramètre `listId` échoueront (code d’erreur 1003) si les listes cibles contiennent 10 000 prospects ou plus. Pour éviter toute interruption de service, assurez-vous que la portée des appels est correctement définie pour éviter cette limite. Voir le [guide de migration](migration.md).
 
 ```http
 GET /rest/v1/activities/leadchanges.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQGA5DAMBOGAYDAKZQGAYDALBQ&fields=firstName,lastName,department
@@ -217,13 +217,13 @@ GET /rest/v1/activities/leadchanges.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQG
 }
 ```
 
-Chaque activité de la réponse comporte un tableau de champs qui répertorie ses modifications. Chaque modification spécifie la `id` et la `name` du champ, ainsi que les nouvelles et anciennes valeurs.
+Chaque activité de la réponse comporte un tableau de champs qui répertorie ses modifications. Chaque modification spécifie les `id` et `name` du champ, ainsi que les nouvelles et anciennes valeurs.
 
 Dans chaque élément du tableau de résultats, l’attribut de chaîne `marketoGUID` remplace l’attribut entier `id` en tant qu’identifiant unique.
 
 ### Leads supprimés
 
-Utilisez le point d’entrée [Obtenir les leads supprimés](https://developer.adobe.com/marketo-apis/api/mapi#operation/getDeletedLeadsUsingGET) pour récupérer les activités de lead supprimées dans Marketo.
+Utilisez le point d’entrée [Obtenir les leads supprimés](https://developer.adobe.com/marketo-apis/api/mapi#operation/getDeletedLeadsUsingGET) pour récupérer les activités de lead supprimées de Marketo.
 
 ```http
 GET /rest/v1/activities/deletedleads.json?nextPageToken=GIYDAOBNGEYS2MBWKQYDAORQGA5DAMBOGAYDAKZQGAYDALBQ
@@ -264,24 +264,24 @@ Dans chaque élément du tableau de résultats, l’attribut de chaîne `marketo
 
 ### Résultats de navigation
 
-Par défaut, les points d’entrée de cette section renvoient 300 éléments d’activité à la fois. Si `moreResult` est vrai, d’autres résultats sont disponibles. Transmettez le `nextPageToken` renvoyé à chaque appel suivant jusqu’à ce que `moreResult` ait la valeur false.
+Par défaut, les points d’entrée de cette section renvoient 300 éléments d’activité à la fois. Si `moreResult` est vrai, d&#39;autres résultats sont disponibles. Transmettez le `nextPageToken` renvoyé à chaque appel suivant jusqu&#39;à ce que `moreResult` ait la valeur false.
 
-Un point d’entrée peut renvoyer moins de 300 éléments d’activité tout en définissant `moreResult` sur true. Dans ce cas, incluez le `nextPageToken` renvoyé dans un autre appel pour récupérer des activités plus récentes. Code URL `nextPageToken` dans la requête.
+Un point d’entrée peut renvoyer moins de 300 éléments d’activité tout en définissant `moreResult` sur true. Dans ce cas, incluez le `nextPageToken` renvoyé dans un autre appel pour récupérer des activités plus récentes. Encodage de l’URL `nextPageToken` dans la requête.
 
 ## Types d’activités personnalisées
 
-Les activités personnalisées fonctionnent comme des activités standard, mais des tiers gèrent leurs schémas. Les enregistrements d’activité personnalisés renvoient vers les enregistrements de prospect via `leadId` et leurs attributs principaux et secondaires sont définis par l’utilisateur.
+Les activités personnalisées fonctionnent comme des activités standard, mais des tiers gèrent leurs schémas. Les enregistrements d&#39;activité personnalisés renvoient vers les enregistrements de leads via `leadId`, et leurs attributs principaux et secondaires sont définis par l&#39;utilisateur.
 
 Lorsqu’un type d’activité personnalisé est approuvé, Marketo crée un déclencheur et un filtre de liste dynamique correspondants. Vous pouvez ensuite traiter les prospects en fonction des données d’activité personnalisée actuelles ou historiques.
 
 - Activités Personnalisées Maximales : 10
 - Nombre maximal d’attributs par activité personnalisée : 20
 
-Récupérez les données d’activité personnalisées par le biais de l’API [Obtenir les activités de lead](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET), de la même manière que vous récupérez des activités standard.
+Récupérez les données d’activité personnalisées par le biais de l’API [Obtenir les activités de lead](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET), de la même manière que vous récupérez les activités standard.
 
 ## Types de requête
 
-Utilisez [Get Custom Activity Types](https://developer.adobe.com/marketo-apis/api/mapi#operation/getCustomActivityTypeUsingGET) pour récupérer des détails sur les types configurés dans une instance Marketo. Utilisez [Décrire le type d’activité personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeCustomActivityTypeUsingGET) pour récupérer les métadonnées d’attribut pour un type spécifique.
+Utilisez [Obtenir des types d’activité personnalisés](https://developer.adobe.com/marketo-apis/api/mapi#operation/getCustomActivityTypeUsingGET) pour récupérer des détails sur les types configurés dans une instance Marketo. Utilisez [Décrire le type d’activité personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeCustomActivityTypeUsingGET) pour récupérer les métadonnées d’attribut pour un type spécifique.
 
 Le point d’entrée standard [Get Activity Types](https://developer.adobe.com/marketo-apis/api/mapi#operation/getAllActivityTypesUsingGET) renvoie également des métadonnées d’activité personnalisées, mais il n’identifie pas si un type est personnalisé.
 
@@ -363,21 +363,21 @@ GET /rest/v1/activities/external/type/{apiName}/describe.json
 
 Chaque type d’activité personnalisé nécessite un nom d’affichage, un nom d’API, un nom de déclencheur, un nom de filtre et un attribut principal. Suivez les instructions ci-dessous pour garantir la cohérence des types avec les conventions Marketo et éviter les collisions de noms :
 
-- **Nom d’affichage :** décrivez brièvement ce que représente un enregistrement d’activité, par exemple « Envoyer un e-mail » ou « Modifier la valeur des données ». Utilisez le formulaire infini, tel que « Assister à l’événement ». Les noms d’affichage acceptent les caractères alphanumériques, les espaces et les traits de soulignement et doivent contenir au moins une lettre.
+- **Nom d&#39;affichage :** Décrivez brièvement ce que représente un enregistrement d&#39;activité, par exemple « Envoyer un e-mail » ou « Modifier la valeur des données ». Utilisez le formulaire infini, tel que « Assister à l’événement ». Les noms d’affichage acceptent les caractères alphanumériques, les espaces et les traits de soulignement et doivent contenir au moins une lettre.
 
 - **Nom de l’API :** utilisez des caractères alphanumériques, avec une longueur maximale de 255. Si vous êtes un partenaire LaunchPoint, ajoutez un espace de noms représentatif aux noms des API de type d’activité pour éviter les conflits avec les types configurés par le client. Utilisez des minuscules ou des majuscules pour distinguer les noms d’API des autres chaînes.
 
-- **Description :** pour les activités ayant un comportement non évident, expliquez ce que le type d’activité représente par rapport au prospect.
+- **Description :** Pour les activités ayant un comportement non évident, expliquez ce que le type d’activité représente par rapport au prospect.
 
-- **Nom du déclencheur :** attribuez un nom unique, lisible par l’utilisateur au présent tiers, tel que « Participe à un événement ». Les partenaires LaunchPoint doivent inclure le nom de leur société, tel que « Participe au webinaire - Société Acme ».
+- **Nom du déclencheur :** Attribuez un nom unique, lisible par l’utilisateur au présent tiers, tel que « Participe à un événement ». Les partenaires LaunchPoint doivent inclure le nom de leur société, tel que « Participe au webinaire - Société Acme ».
 
-- **Nom du filtre :** saisissez un nom unique, lisible par l’utilisateur au passé pour la troisième personne, tel que « A assisté à un événement ». Les partenaires LaunchPoint doivent inclure le nom de leur société, tel que « Webinaire assisté - Société Acme ».
+- **Nom du filtre :** Attribuez un nom unique et lisible par l’utilisateur au passé à la troisième personne, tel que « A assisté à un événement ». Les partenaires LaunchPoint doivent inclure le nom de leur société, tel que « Webinaire assisté - Société Acme ».
 
-- **Attribut de Principal :** sélectionnez le champ le plus significatif pour le type d’activité. Pour une activité « Événement assisté », ce champ correspond au nom de l’événement. L’attribut principal apparaît par défaut comme paramètre dans chaque déclencheur ou filtre pour le type d’activité. Sa valeur apparaît également dans le journal d’activité d’une personne sans qu’il soit nécessaire d’effectuer une analyse approfondie de l’activité.
+- **Attribut de Principal :** Select le champ le plus significatif pour le type d&#39;activité. Pour une activité « Événement assisté », ce champ correspond au nom de l’événement. L’attribut principal apparaît par défaut comme paramètre dans chaque déclencheur ou filtre pour le type d’activité. Sa valeur apparaît également dans le journal d’activité d’une personne sans qu’il soit nécessaire d’effectuer une analyse approfondie de l’activité.
 
 Un nouveau type d’activité personnalisé est créé en tant que brouillon. Validez le type avant d&#39;ajouter les enregistrements d&#39;activité de ce type. Les mises à jour s’appliquent à la version brouillon et doivent être approuvées avant d’apparaître dans la version active. Une fois qu’un type d’activité personnalisée est approuvé et utilisé, les champs précédents ne peuvent pas être modifiés.
 
-Lors de la création d’un type, le paramètre de description est facultatif. Les paramètres requis sont `apiName`, `name`, `triggerName`, `filterName` et `primaryAttribute`.
+Lors de la création d’un type, le paramètre de description est facultatif. Les paramètres obligatoires sont `apiName`, `name`, `triggerName`, `filterName` et `primaryAttribute`.
 
 ```http
 POST /rest/v1/activities/external/type.json
@@ -482,11 +482,11 @@ Les mises à jour de la liste des attributs secondaires utilisent le nom d’API
 
 Les types de données valides pour les attributs sont les suivants : chaîne, booléen, entier, flottant, lien, e-mail, devise, date, date et heure, téléphone, texte.
 
-Avant de modifier l’attribut principal d’un type d’activité, rétrogradez l’attribut principal existant en définissant `isPrimary` sur false.
+Avant de modifier l&#39;attribut principal d&#39;un type d&#39;activité, rétrogradez l&#39;attribut principal existant en définissant `isPrimary` sur false.
 
 ### Créer des attributs
 
-Pour créer un attribut, transmettez le paramètre de chemin d’accès `apiName` requis. Les paramètres `name` et `dataType` sont également requis. La description et les paramètres de `isPrimary` sont facultatifs.
+Pour créer un attribut, transmettez le paramètre de chemin d’accès `apiName` obligatoire. Les paramètres `name` et `dataType` sont également requis. La description et les paramètres `isPrimary` sont facultatifs.
 
 ```http
 POST /rest/v1/activities/external/type/{apiName}/attributes/create.json
@@ -553,7 +553,7 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/create.json
 
 ### Mettre à jour les attributs
 
-Lors de la mise à jour des attributs, l’attribut `apiName` est la clé primaire et doit déjà exister. Vous ne pouvez pas modifier les `apiName` avec une mise à jour.
+Lors de la mise à jour des attributs, l&#39;attribut `apiName` est la clé primaire et doit déjà exister. Vous ne pouvez pas modifier `apiName` avec une mise à jour.
 
 ```http
 POST /rest/v1/activities/external/type/{apiName}/attributes/update.json
@@ -620,7 +620,7 @@ POST /rest/v1/activities/external/type/{apiName}/attributes/update.json
 
 ### Supprimer les attributs
 
-Pour supprimer un attribut, transmettez le paramètre de chemin d’accès `apiName` requis pour l’activité personnalisée. Transmettez également le paramètre d’attribut obligatoire sous la forme d’un tableau d’objets d’attribut. Chaque objet doit contenir un paramètre `apiName` pour le type d’activité personnalisée.
+Pour supprimer un attribut, transmettez le paramètre de chemin `apiName` requis pour l’activité personnalisée. Transmettez également le paramètre d’attribut obligatoire sous la forme d’un tableau d’objets d’attribut. Chaque objet doit contenir un paramètre `apiName` pour le type d’activité personnalisé.
 
 ```http
 POST /rest/v1/activities/external/type/{apiName}/attributes/delete.json
@@ -668,7 +668,15 @@ Utilisez des objets personnalisés pour les enregistrements liés à une personn
 
 Le membre d’entrée est un tableau d’objets d’activité. Vous pouvez envoyer un maximum de 300 enregistrements d’activité à la fois.
 
-Les membres `leadId`, `activityDate`, `activityTypeId`, `primaryAttributeValue` et attributs sont requis. Le tableau d’attributs doit contenir l’attribut non principal. Spécifiez-la avec le nom (nom du champ) ou l’apiName (nom de l’API), puis saisissez la valeur à définir.
+Chaque activité de saisie nécessite les champs suivants :
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+Pour définir un attribut secondaire, incluez-le dans le tableau `attributes` avec `apiName` (nom de l’API de l’attribut) et `value`. Utilisez `apiName`, et non le nom d’affichage ou un champ `name`.
 
 ```http
 POST /rest/v1/activities/external.json
