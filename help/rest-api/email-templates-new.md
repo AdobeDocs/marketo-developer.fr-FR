@@ -26,7 +26,7 @@ Les modèles d’e-mail définissent la structure et la disposition réutilisabl
 
 Consultez la [référence de point d’entrée de modèle d’e-mail](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New)) pour le schéma d’API complet.
 
-Les modèles d’e-mail créés avec le nouveau concepteur d’e-mail peuvent apparaître dans les réponses de point d’entrée de modèle d’e-mail v1, comme [Obtenir des modèles d’e-mail](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Certains champs peuvent être nuls ou incomplets. Pour obtenir des détails complets sur les ressources, utilisez les points d’entrée de cet article. Pour répertorier des modèles d’e-mail, utilisez le point d’entrée de filtre [1} (`GET /rest/asset/v2/emailtemplate/filter`).](#filter)
+Les modèles d’e-mail créés avec le nouveau concepteur d’e-mail peuvent apparaître dans les réponses de point d’entrée de modèle d’e-mail v1, comme [Obtenir des modèles d’e-mail](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Certains champs peuvent être nuls ou incomplets. Pour obtenir des détails complets sur les ressources, utilisez les points d’entrée de cet article. Pour répertorier des modèles d’e-mail, utilisez le point d’entrée de filtre [1&rbrace; (`GET /rest/asset/v2/emailtemplate/filter`).](#filter)
 
 Les modèles d’e-mail sont identifiés par leur ressource `id` (par exemple, `699d693f27db741b95231274`). Utilisez cet identifiant dans le chemin d’accès et dans les champs suivants :
 
@@ -371,7 +371,7 @@ x-app-type: marketo
 
 ### Réponse
 
-Renvoie le modèle d’e-mail mis à jour en tant qu’objet de modèle d’e-mail [1}, au même format que l’ID [By](#by-id).](#email-template-object)
+Renvoie le modèle d’e-mail mis à jour en tant qu’objet de modèle d’e-mail [&#128279;](#email-template-object)1&rbrace;, au même format que l’ID [By](#by-id).
 
 ## Gérer l’état
 
