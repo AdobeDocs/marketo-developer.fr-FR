@@ -38,7 +38,7 @@ Les API REST d’extraction d’objets personnalisés en bloc récupèrent de gr
 
 L’API exporte les enregistrements d’objets personnalisés Marketo de premier niveau liés directement aux prospects. Spécifiez le nom de l’objet personnalisé et une liste de prospects liés. Pour chaque prospect, l’API écrit les enregistrements d’objet personnalisés liés correspondants sous forme de lignes dans le fichier d’exportation.
 
-Vous pouvez afficher les données d’objet personnalisées dans l’onglet [&#x200B; Objet personnalisé » de la page des détails du prospect dans l’interface utilisateur de Marketo](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/administration/marketo-custom-objects/understanding-marketo-custom-objects).
+Vous pouvez afficher les données d’objet personnalisées dans l’onglet [Objet personnalisé de la page de détails du prospect dans l’interface utilisateur de Marketo](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/administration/marketo-custom-objects/understanding-marketo-custom-objects).
 
 ## Autorisations
 
@@ -52,17 +52,17 @@ Spécifiez un seul type de filtre par tâche d’exportation.
 
 | Type de filtre | Type de données | Notes |
 | --- | --- | --- |
-| `updatedAt` | Période | Accepte un objet JSON avec les membres `startAt` et `endAt` &amp;nbsp.;`startAt` accepte une valeur datetime représentant le filigrane bas et `endAt` accepte une valeur datetime représentant le filigrane haut. La plage doit être de 31 jours ou moins. Les traitements avec ce type de filtre renvoient tous les enregistrements accessibles qui ont été mis à jour au cours de la période. Les heures de date doivent être au format ISO-8601, sans millisecondes. |
+| `updatedAt` | Période | Accepte un objet JSON avec les membres `startAt` et `endAt` &amp;nbsp.;`startAt` accepte une date-heure représentant le filigrane bas, et `endAt` accepte une date-heure représentant le filigrane haut. La plage doit être de 31 jours ou moins. Les traitements avec ce type de filtre renvoient tous les enregistrements accessibles qui ont été mis à jour au cours de la période. Les heures de date doivent être au format ISO-8601, sans millisecondes. |
 | `staticListName` | Chaîne | Accepte le nom d’une liste statique. Les tâches avec ce type de filtre renvoient tous les enregistrements accessibles qui sont membres de la liste statique au moment où la tâche commence le traitement. Récupérez les noms de listes statiques à l’aide du point d’entrée Get Lists. |
 | `staticListId` | Nombre entier | Accepte l’identifiant d’une liste statique. Les tâches avec ce type de filtre renvoient tous les enregistrements accessibles qui sont membres de la liste statique au moment où la tâche commence le traitement. Récupérez les identifiants de liste statiques à l’aide du point d’entrée Get Lists. |
 | `smartListName`* | Chaîne | Accepte le nom d’une liste dynamique. Les tâches avec ce type de filtre renvoient tous les enregistrements accessibles qui sont membres des listes dynamiques au moment où la tâche commence à être traitée. Récupérez les noms des listes dynamiques à l’aide du point d’entrée Get Smart Lists. |
 | `smartListId`* | Nombre entier | Accepte l’identifiant d’une liste dynamique. Les tâches avec ce type de filtre renvoient tous les enregistrements accessibles qui sont membres des listes dynamiques au moment où la tâche commence à être traitée. Récupérez les identifiants de liste dynamique à l’aide du point d’entrée Get Smart Lists. |
 
-Certains abonnements ne prennent pas en charge ce type de filtre. S’il n’est pas disponible, le point d’entrée Créer une tâche d’exportation principale renvoie `1035, Unsupported filter type for target subscription`. Contactez l’assistance Marketo pour demander cette fonctionnalité pour votre abonnement.
+Certains abonnements ne prennent pas en charge ce type de filtre. S’il n’est pas disponible, le point d’entrée Créer une tâche d’exportation de prospect renvoie `1035, Unsupported filter type for target subscription`. Contactez l’assistance Marketo pour demander cette fonctionnalité pour votre abonnement.
 
 ## Options
 
-Le point d’entrée [Créer une tâche d’exportation d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/createExportCustomObjectsUsingPOST) offre les options suivantes :
+Le point d’entrée [Créer une tâche d’exportation d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/createExportCustomObjectsUsingPOST) fournit des options pour :
 
 - Spécifiez les champs à inclure dans le fichier d’exportation.
 - Renommez les en-têtes de colonne exportés.
@@ -70,7 +70,7 @@ Le point d’entrée [Créer une tâche d’exportation d’objet personnalisé]
 
 | Paramètre | Type de données | Obligatoire | Notes |
 | --- | --- | --- | --- |
-| `fields` | Array[String] | Oui | Tableau de chaînes contenant la valeur du nom de l’attribut d’objet personnalisé tel que renvoyé par le point d’entrée de l’objet personnalisé Describe. Les champs répertoriés sont inclus dans le fichier exporté. |
+| `fields` | Tableau[Chaîne] | Oui | Tableau de chaînes contenant la valeur du nom de l’attribut d’objet personnalisé tel que renvoyé par le point d’entrée de l’objet personnalisé Describe. Les champs répertoriés sont inclus dans le fichier exporté. |
 | `columnHeaderNames` | Objet | Non | Un objet JSON contenant des paires clé-valeur de noms d’en-tête de champ et de colonne. La clé doit être le nom d’un champ inclus dans la tâche d’exportation. La valeur est le nom de l’en-tête de colonne exporté pour ce champ. |
 | `format` | Chaîne | Non | Accepte l’un des formats suivants : CSV, TSV, SSV. Le fichier exporté est rendu sous la forme d’un fichier de valeurs séparées par des virgules, des valeurs séparées par des tabulations ou des valeurs séparées par des espaces, respectivement, s’il est défini. La valeur par défaut est CSV si cette valeur n’est pas définie. |
 
@@ -80,23 +80,23 @@ Utilisez le point d’entrée [Créer une tâche d’exportation d’objet perso
 
 La requête utilise les paramètres suivants :
 
-- `apiName` : paramètre de chemin d’accès obligatoire. Spécifie l’objet personnalisé Marketo à exporter, en utilisant le nom renvoyé par le point d’entrée [Décrire l’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeUsingGET_1). Les objets personnalisés CRM ne sont pas autorisés.
+- `apiName` : paramètre de chemin d’accès obligatoire. Spécifie l&#39;objet personnalisé Marketo à exporter, en utilisant le nom renvoyé par le point d&#39;entrée [Décrire l&#39;objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeUsingGET_1). Les objets personnalisés CRM ne sont pas autorisés.
 - `filter` : obligatoire. Spécifie les leads liés en référençant une liste statique ou une liste dynamique.
 - `fields` : obligatoire. Indique les noms d’API des attributs d’objet personnalisés à inclure dans le fichier d’exportation.
 - `format` : facultatif. Indique le format du fichier d’exportation.
 - `columnHeaderNames` : facultatif. Spécifie les noms d&#39;en-tête de colonne de remplacement.
 
-Cet exemple utilise un objet personnalisé `Car` avec des champs `Color`, `Make`, `Model` et `VIN`. Le champ de lien est l’ID de lead et le champ de déduplication est VIN.
+Cet exemple utilise un objet personnalisé `Car` avec les champs `Color`, `Make`, `Model` et `VIN`. Le champ de lien est l’ID de lead et le champ de déduplication est VIN.
 
 Définition d’objet personnalisé
 
-![Objet personnalisé](assets/custom-object-car.png)
+![Objet Personnalisé](assets/custom-object-car.png)
 
 Champs d’objet personnalisés
 
-![Champs d’objet personnalisés](assets/custom-object-car-fields.png)
+![Champs D’Objet Personnalisés](assets/custom-object-car-fields.png)
 
-Appelez [Description de l’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeUsingGET_1) pour inspecter les attributs d’objet personnalisés par programmation. La réponse renvoie les attributs en `fields`.
+Appelez [Description de l&#39;objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/describeUsingGET_1) pour inspecter les attributs d&#39;objet personnalisés par programmation. La réponse renvoie les attributs dans `fields`.
 
 ```http
 GET /rest/v1/customobjects/car_c/describe.json
@@ -265,7 +265,7 @@ POST /rest/v1/customobjects/car_c.json
 }
 ```
 
-Les trois prospects de cet exemple appartiennent à la liste statique `Car Buyers`, qui a une `id` de 1 081. Appelez le point d’entrée [Get Leads by List Id](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadsByListIdUsingGET_1) pour récupérer les membres de la liste.
+Les trois prospects de cet exemple appartiennent à la liste statique `Car Buyers`, dont le `id` est égal à 1 081. Appelez le point d’entrée [Get Leads by List Id](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadsByListIdUsingGET_1) pour récupérer les membres de la liste.
 
 ```http
 GET /rest/v1/lists/1081/leads.json
@@ -304,7 +304,7 @@ GET /rest/v1/lists/1081/leads.json
 }
 ```
 
-Pour récupérer ces enregistrements, appelez le point d’entrée [Créer une tâche d’exportation d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/createExportCustomObjectsUsingPOST). Spécifiez les attributs d’objet personnalisés dans `fields` et l’identifiant de liste statique dans `filter`.
+Pour récupérer ces enregistrements, appelez le point d’entrée [Créer une tâche d’exportation d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/createExportCustomObjectsUsingPOST). Spécifiez les attributs d’objet personnalisés dans `fields` et l’ID de liste statique dans `filter`.
 
 ```http
 POST /bulk/v1/customobjects/car_c/export/create.json
@@ -340,7 +340,7 @@ POST /bulk/v1/customobjects/car_c/export/create.json
 }
 ```
 
-La réponse confirme la création du traitement, mais le démarrage de l’exportation n’est pas automatique. Transmettez `apiName` et le `exportId` renvoyé au point d’entrée [Mettre en file d’attente la tâche d’exportation d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/enqueueExportCustomObjectsUsingPOST) pour démarrer la tâche.
+La réponse confirme la création du traitement, mais le démarrage de l’exportation n’est pas automatique. Transmettez `apiName` et le `exportId` renvoyé au point d’entrée [Mettre en file d’attente le travail d’exportation d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/enqueueExportCustomObjectsUsingPOST) pour démarrer le travail.
 
 ```http
 POST /bulk/v1/customobjects/car_c/export/f2c03f1d-226f-47c1-a557-357af8c2b32a/enqueue.json
@@ -362,13 +362,13 @@ POST /bulk/v1/customobjects/car_c/export/f2c03f1d-226f-47c1-a557-357af8c2b32a/en
 }
 ```
 
-La réponse mise en file d&#39;attente renvoie initialement un statut `Queued`. Lorsqu’un emplacement d’exportation devient disponible, le statut passe à `Processing`.
+La réponse mise en file d&#39;attente renvoie initialement un statut `Queued`. Lorsqu&#39;un emplacement d&#39;exportation devient disponible, le statut passe à `Processing`.
 
 ## Interroger le statut de la tâche
 
 Vous ne pouvez récupérer le statut que pour les tâches créées par le même utilisateur de l’API.
 
-Comme l’exportation s’exécute de manière asynchrone, utilisez le point d’entrée [Obtenir le statut de la tâche d’exportation de l’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/getExportCustomObjectsStatusUsingGET) pour interroger sa progression. Le statut n’est mis à jour qu’une fois toutes les 60 secondes. N’effectuez donc pas d’interrogations plus fréquentes.
+Comme l’exportation s’exécute de manière asynchrone, utilisez le point d’entrée [Obtenir le statut de la tâche d’exportation d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/getExportCustomObjectsStatusUsingGET) pour interroger sa progression. Le statut n’est mis à jour qu’une fois toutes les 60 secondes. N’effectuez donc pas d’interrogations plus fréquentes.
 
 Le statut peut être `Created`, `Queued`, `Processing`, `Canceled`, `Completed` ou `Failed`.
 
@@ -418,7 +418,7 @@ Cette réponse indique que la tâche est toujours en cours de traitement et que 
 
 ## Récupération de vos données
 
-Pour récupérer une exportation d’objet personnalisé terminée, transmettez `apiName` et `exportId` au point d’entrée [Obtenir l’exportation du fichier d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/getExportCustomObjectsFileUsingGET).
+Pour récupérer une exportation d&#39;objet personnalisé terminée, transmettez `apiName` et `exportId` au point d&#39;entrée [Obtenir l&#39;exportation du fichier d&#39;objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/getExportCustomObjectsFileUsingGET).
 
 Le point d’entrée renvoie le fichier au format configuré pour la tâche. Si un attribut d’objet personnalisé demandé ne contient aucune donnée, le champ d’exportation correspondant contient `null`.
 
@@ -433,11 +433,11 @@ leadId,color,make,model,vIN
 13,Fusion Red,Tesla,Roadster,SFGRC3C41FF154321
 ```
 
-Pour une récupération partielle ou pouvant être reprise, le point d’entrée du fichier prend en charge l’en-tête `Range` HTTP facultatif avec un type de plage de `bytes`. Si vous ne définissez pas l’en-tête , le point d’entrée renvoie l’intégralité du fichier. Pour plus d’informations, voir [&#x200B; Extraction en bloc &#x200B;](bulk-extract.md).
+Pour une récupération partielle ou pouvant être reprise, le point d’entrée du fichier prend en charge l’en-tête HTTP facultatif `Range` avec un type de plage de `bytes`. Si vous ne définissez pas l’en-tête , le point d’entrée renvoie l’intégralité du fichier. Pour plus d&#39;informations, voir [Extraction en bloc](bulk-extract.md).
 
 ## Annulation d’un traitement
 
-Pour annuler une tâche mal configurée ou qui n’est plus nécessaire, appelez le point d’entrée [&#x200B; Annuler la tâche d’exportation d’objet personnalisé &#x200B;](https://developer.adobe.com/marketo-apis/api/mapi#operation/cancelExportCustomObjectsUsingPOST). Le statut de la réponse indique que le traitement est annulé.
+Pour annuler une tâche incorrectement configurée ou qui n’est plus nécessaire, appelez le point d’entrée [Annuler l’exportation de la tâche d’objet personnalisé](https://developer.adobe.com/marketo-apis/api/mapi#operation/cancelExportCustomObjectsUsingPOST). Le statut de la réponse indique que le traitement est annulé.
 
 ```http
 POST /bulk/v1/customobjects/car_c/export/f2c03f1d-226f-47c1-a557-357af8c2b32a/cancel.json

@@ -33,7 +33,7 @@ ht-degree: 8%
 
 Utilisez l’API de redirection RTP pour envoyer des audiences segmentées à une URL cible.
 
-- Vous devez être client de Web Personalization et avoir déployé la balise [RTP](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/web-personalization/rtp-tag-implementation/deploy-the-rtp-javascript) sur votre site avant d’utiliser l’API de contexte utilisateur.
+- Vous devez être un client de Web Personalization et la balise [RTP doit être déployée](https://experienceleague.adobe.com/fr/docs/marketo/using/product-docs/web-personalization/rtp-tag-implementation/deploy-the-rtp-javascript) sur votre site avant d’utiliser l’API de contexte utilisateur.
 - RTP ne prend pas en charge les listes de comptes nommés Marketing basées sur les comptes. Les listes et le code ABM ne concernent que les listes de comptes chargées (fichiers CSV) gérées dans RTP.
 
 ## Utilisation
@@ -109,7 +109,7 @@ rtp('get','campaign');
 1. Créez un segment nommé « Redirigé par RTP ».
 1. Utilisez le paramètre « Pages spécifiques » pour cibler les visiteurs et visiteuses qui consultent une page contenant ce paramètre.
 
-![tracking-redirect-vistors](assets/tracking-redirected-vistors.png)
+![suivi-redirigés-visiteurs](assets/tracking-redirected-vistors.png)
 
 ## Définition de plusieurs conditions avec différentes URL Target
 

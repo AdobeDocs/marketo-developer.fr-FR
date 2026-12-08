@@ -122,9 +122,9 @@ L’option Obtenir le prospect par ID renvoie toujours un enregistrement à la p
 
 L’option Obtenir les prospects par type de filtre renvoie le même type d’enregistrement et peut renvoyer jusqu’à 300 enregistrements par page. Les paramètres de requête `filterType` et `filterValues` sont requis.
 
-`filterType` accepte n’importe quel champ personnalisé et les champs les plus couramment utilisés. Appelez le point d’entrée `Describe2` pour récupérer les champs pouvant faire l’objet d’une recherche autorisés pour `filterType`. Lors d’une recherche par champ personnalisé, les types de données pris en charge sont `string`, `email` et `integer`. Utilisez la méthode Describe pour récupérer les détails du champ, tels que la description et le type.
+`filterType` accepte n&#39;importe quel champ personnalisé et les champs les plus couramment utilisés. Appelez le point d’entrée `Describe2` pour récupérer les champs pouvant faire l’objet de recherches autorisés pour `filterType`. Lors de la recherche par champ personnalisé, les types de données pris en charge sont `string`, `email` et `integer`. Utilisez la méthode Describe pour récupérer les détails du champ, tels que la description et le type.
 
-`filterValues` accepte jusqu’à 300 valeurs séparées par des virgules. L’appel renvoie les enregistrements pour lesquels le champ de prospect sélectionné correspond à l’une de ces valeurs. Si plus de 1 000 prospects correspondent au filtre, l’API renvoie « 1 003, trop de résultats correspondent au filtre ».
+`filterValues` accepte jusqu&#39;à 300 valeurs séparées par des virgules. L’appel renvoie les enregistrements pour lesquels le champ de prospect sélectionné correspond à l’une de ces valeurs. Si plus de 1 000 prospects correspondent au filtre, l’API renvoie « 1 003, trop de résultats correspondent au filtre ».
 
 Si le nombre total de requêtes GET dépasse 8 Ko, l’API renvoie « 414, URI too long » sous RFC 7231. Pour contourner cette limite, modifiez GET en POST, ajoutez le paramètre _method=GET et placez la chaîne de requête dans le corps de la requête.
 
@@ -161,7 +161,7 @@ GET /rest/v1/leads.json?filterType=id&filterValues=318581,318592
 }
 ```
 
-Cet appel renvoie les enregistrements dont les identifiants correspondent aux valeurs de `filterValues`.
+Cet appel renvoie les enregistrements dont les ID correspondent aux valeurs dans `filterValues`.
 
 Si aucun enregistrement ne correspond, la réponse indique la réussite et contient un tableau de résultats vide.
 
@@ -179,7 +179,7 @@ Les deux options Obtenir les prospects par ID et Obtenir les prospects par type 
 
 ## ADOBE ECID
 
-Lorsque le partage d’audiences Adobe Experience Cloud est activé, la synchronisation des cookies associe les valeurs d’identifiant Adobe Experience Cloud (ECID) aux prospects Marketo. Pour récupérer les valeurs ECID associées avec les méthodes de récupération de prospect précédentes, incluez `ecids` dans le paramètre fields . Par exemple : `&fields=email,firstName,lastName,ecids`.
+Lorsque le partage d’audiences Adobe Experience Cloud est activé, la synchronisation des cookies associe les valeurs d’identifiant Adobe Experience Cloud (ECID) aux prospects Marketo. Pour récupérer les valeurs ECID associées avec les méthodes de récupération de prospect précédentes, incluez `ecids` dans le paramètre fields. Par exemple : `&fields=email,firstName,lastName,ecids`.
 
 ## Créer et mettre à jour
 
@@ -250,14 +250,14 @@ POST /rest/v1/leads.json
 
 La requête utilise deux champs importants :
 
-- `action` indique le type d’opération : `createOrUpdate`, `createOnly`, `updateOnly` ou `createDuplicate`. En cas d’omission, la valeur par défaut est `createOrUpdate`.
-- `lookupField` spécifie la clé lorsque l’action est `createOrUpdate` ou `updateOnly`. En cas d’omission, la valeur par défaut est `email`.
+- `action` spécifie le type d’opération : `createOrUpdate`, `createOnly`, `updateOnly` ou `createDuplicate`. Si cet attribut est omis, il est défini par défaut sur `createOrUpdate`.
+- `lookupField` spécifie la clé lorsque l&#39;action est `createOrUpdate` ou `updateOnly`. Si cet attribut est omis, il est défini par défaut sur `email`.
 
-Par défaut, l’opération utilise la partition par défaut. Le paramètre de `partitionName` facultatif fonctionne uniquement lorsque l’action est `createOnly` ou `createOrUpdate`. Pour utiliser `partitionName` comme critère de déduplication supplémentaire, incluez-le dans le type de source pour les règles de déduplication personnalisées.
+Par défaut, l’opération utilise la partition par défaut. Le paramètre facultatif `partitionName` fonctionne uniquement lorsque l’action est `createOnly` ou `createOrUpdate`. Pour utiliser `partitionName` en tant que critères de déduplication supplémentaires, incluez-le dans le type de source pour les règles de déduplication personnalisées.
 
 Lors d’une mise à jour, l’API renvoie une erreur si le prospect n’existe pas dans la partition spécifiée ou si l’utilisateur uniquement API ne peut pas accéder à cette partition.
 
-Étant donné qu’`id` est une clé unique gérée par le système, incluez-la uniquement avec l’action `updateOnly`.
+Comme `id` est une clé unique gérée par le système, incluez-la uniquement avec l’action `updateOnly`.
 
 La requête doit inclure un paramètre `input` contenant un tableau d’enregistrements de prospect. Chaque enregistrement de prospect est un objet JSON comportant un nombre illimité de champs de prospect. Les clés doivent être uniques dans chaque enregistrement et toutes les chaînes JSON doivent utiliser le codage UTF-8.
 
@@ -315,7 +315,7 @@ GET /rest/v1/leads/schema/fields/{fieldApiName}.json
 
 Le point d’entrée Get Lead Fields récupère les métadonnées de tous les champs de l’objet du prospect. Par défaut, elle renvoie un maximum de 300 enregistrements. Utilisez le paramètre de requête `batchSize` pour réduire ce nombre.
 
-Si `moreResult` est vrai, d’autres résultats sont disponibles. Transmettez le `nextPageToken` renvoyé à chaque appel suivant jusqu’à ce que `moreResult` ait la valeur false.
+Si `moreResult` est vrai, d&#39;autres résultats sont disponibles. Transmettez le `nextPageToken` renvoyé à chaque appel suivant jusqu&#39;à ce que `moreResult` ait la valeur false.
 
 ### Requête
 
@@ -469,9 +469,9 @@ Le paramètre d’entrée requis est un tableau d’objets de champ de prospect.
 
 Les attributs facultatifs sont `description`, `isHidden`, `isHtmlEncodingInEmail` et `isSensitive`.
 
-L’attribut name doit être unique, commencer par une lettre et contenir uniquement des lettres, des chiffres ou des traits de soulignement. Le `displayName` doit être unique et ne peut pas contenir de caractères spéciaux.
+L’attribut name doit être unique, commencer par une lettre et contenir uniquement des lettres, des chiffres ou des traits de soulignement. `displayName` doit être unique et ne peut pas contenir de caractères spéciaux.
 
-Une convention courante applique la casse mixte aux `displayName` pour produire le nom. Par exemple, une `displayName` de « Mon champ personnalisé » génère le nom « myCustomField ».
+Une convention courante applique la casse mixte à `displayName` pour produire le nom. Par exemple, un élément `displayName` de « Mon champ personnalisé » génère le nom « myCustomField ».
 
 ### Requête
 
@@ -641,13 +641,13 @@ POST /rest/v1/leads/schema/fields/{fieldApiName}.json
 
 ## Transmettre le lead à Marketo
 
-Le lead push est une alternative aux leads de synchronisation et fournit des options de déclenchement supplémentaires, similaires à un formulaire Marketo. Outre la synchronisation des champs de prospect, le point d’entrée peut associer un prospect en fonction d’une valeur de cookie. Transmettez la valeur de `mkt_tok` générée par un clic provenant d’un e-mail Marketo ou transmettez un nom de programme dans l’appel.
+Le lead push est une alternative aux leads de synchronisation et fournit des options de déclenchement supplémentaires, similaires à un formulaire Marketo. Outre la synchronisation des champs de prospect, le point d’entrée peut associer un prospect en fonction d’une valeur de cookie. Transmettez la valeur `mkt_tok` générée par un clic dans un e-mail Marketo ou transmettez un nom de programme dans l’appel.
 
 Le point d’entrée crée également une activité déclenchable associée à un programme Marketo, à une campagne ou aux deux. Utilisez cette activité pour démarrer des workflows à partir d’événements de capture de pistes attribués à une campagne ou un programme spécifique.
 
 Le lead push utilise les mêmes clés primaires et noms d’API de champ que les leads de synchronisation. Il n’a aucun paramètre d’action, car il effectue toujours un upsert.
 
-Les paramètres d’`programName` et d’entrée sont requis. Le paramètre d’entrée est un tableau d’objets de prospect et l’activité résultante est attribuée au programme nommé. Les paramètres `lookupField`, `source` et `reason` sont facultatifs. Ajoutez des chaînes arbitraires dans `source` et `reason` pour inclure ces valeurs dans les activités résultantes. Vous pouvez utiliser les valeurs comme contraintes dans les déclencheurs correspondants (le prospect est envoyé vers Marketo) et les filtres (le prospect a été envoyé vers Marketo).
+Les paramètres `programName` et d’entrée sont requis. Le paramètre d’entrée est un tableau d’objets de prospect et l’activité résultante est attribuée au programme nommé. Les paramètres `lookupField`, `source` et `reason` sont facultatifs. Ajoutez des chaînes arbitraires dans `source` et `reason` pour inclure ces valeurs dans les activités résultantes. Vous pouvez utiliser les valeurs comme contraintes dans les déclencheurs correspondants (le prospect est envoyé vers Marketo) et les filtres (le prospect a été envoyé vers Marketo).
 
 Pour associer des activités anonymes antérieures à un prospect nouvellement créé, omettez l’attribut cookies de l’objet de prospect et appelez Associer le prospect après l’intégrer. Pour créer un prospect sans historique d’activité, spécifiez l’attribut cookies dans l’objet de prospect.
 
@@ -749,15 +749,15 @@ Le point d’entrée Envoyer le formulaire prend en charge les fonctionnalités 
 - Associe un prospect en fonction d’une valeur de cookie.
 - Valide les champs de formulaire.
 
-Envoyez un formulaire avec le modèle de base de données de prospect standard. Transmettez un enregistrement d’objet dans le membre d’entrée requis du corps JSON de la requête POST. Le membre de `formId` requis contient l’identifiant du formulaire Marketo cible.
+Envoyez un formulaire avec le modèle de base de données de prospect standard. Transmettez un enregistrement d’objet dans le membre d’entrée requis du corps JSON de la requête POST. Le membre `formId` requis contient l’ID de formulaire Marketo cible.
 
-Utilisez le `programId` facultatif pour identifier le programme qui reçoit le prospect, les champs personnalisés des membres du programme ou les deux. Si `programId` est présent, le prospect est ajouté au programme avec tous les champs de membre de programme du formulaire. Le programme doit se trouver dans le même espace de travail que le formulaire.
+Utilisez l’élément facultatif `programId` pour identifier le programme qui reçoit le prospect, les champs personnalisés des membres du programme ou les deux. Si `programId` est présent, le prospect est ajouté au programme avec tout champ de membre de programme dans le formulaire. Le programme doit se trouver dans le même espace de travail que le formulaire.
 
-Si le formulaire ne contient pas de champs personnalisés de membre de programme et que `programId` est omis, le prospect n’est pas ajouté à un programme. Si le formulaire appartient à un programme, contient un ou plusieurs champs personnalisés de membre de programme et omet les `programId`, le point d’entrée utilise le programme du formulaire.
+Si le formulaire ne contient pas de champs personnalisés de membre de programme et que `programId` est omis, le prospect n’est pas ajouté à un programme. Si le formulaire appartient à un programme, contient un ou plusieurs champs personnalisés de membre de programme et omet `programId`, le point d’entrée utilise le programme du formulaire.
 
 L’objet `leadFormFields` obligatoire contient une ou plusieurs paires nom/valeur à remplir pour les champs. Chaque champ doit être défini dans le formulaire spécifié et chaque nom doit être le nom de l’API REST du champ. Le champ `email` est obligatoire.
 
-L’objet `visitorData` facultatif contient des données sur les visites de page, notamment `pageURL`, `queryString`, `leadClientIpAddress` et `userAgentString`. Utilisez-la pour remplir des champs d’activité supplémentaires pour les filtres et les déclencheurs.
+L’objet facultatif `visitorData` contient des données de visite de page, y compris `pageURL`, `queryString`, `leadClientIpAddress` et `userAgentString`. Utilisez-la pour remplir des champs d’activité supplémentaires pour les filtres et les déclencheurs.
 
 Le membre de cookie facultatif associe un cookie Munchkin à un enregistrement de personne Marketo. Lorsque le point d’entrée crée un prospect, il associe des activités anonymes antérieures à ce prospect, sauf si le cookie a été précédemment associé à un autre enregistrement connu.
 
@@ -819,18 +819,18 @@ Content-Type: application/json
 
 L’image suivante montre les détails de l’activité « Remplir le formulaire » correspondants dans l’interface utilisateur de Marketo Engage :
 
-![Remplir l’interface utilisateur de formulaire](assets/fill_out_form_activity_details.png)
+![Remplir l’interface utilisateur du formulaire](assets/fill_out_form_activity_details.png)
 
 ## Fusionner
 
 >[!NOTE]
 >
->À compter du 31 mars 2026, les appels qui incluent plus de 25 identifiants dans le paramètre `leadIds` d’un appel de l’API Merge Leads entraîneront un code d’erreur 1080 et l’appel sera ignoré. Les tâches nécessitant la fusion de plus de 25 enregistrements en un seul doivent être divisées en plusieurs tâches pour assurer le succès de ces appels.
+>À compter du 31 mars 2026, les appels qui incluent plus de 25 identifiants dans le paramètre `leadIds` d’un appel de l’API Merge Leads généreront un code d’erreur 1080 et l’appel sera ignoré. Les tâches nécessitant la fusion de plus de 25 enregistrements en un seul doivent être divisées en plusieurs tâches pour assurer le succès de ces appels.
 >
 
 Utilisez l’API Merge Leads pour combiner les enregistrements en double en un seul enregistrement. Une fusion combine des journaux d’activité, des abonnements de programme, de campagne et de liste, des informations CRM et des valeurs de champ.
 
-Transmettez l’ID de lead gagnant comme paramètre de chemin d’accès. Transmettez un `leadId` en tant que paramètre de requête ou jusqu’à 25 identifiants séparés par des virgules dans le paramètre de `leadIds`.
+Transmettez l’ID de lead gagnant comme paramètre de chemin d’accès. Transmettez un `leadId` comme paramètre de requête ou jusqu’à 25 identifiants séparés par des virgules dans le paramètre `leadIds`.
 
 
 ### Requête
@@ -878,9 +878,9 @@ Adhésion
 
 Récupérez les enregistrements de prospect en fonction de l’appartenance à une liste ou un programme statique. Vous pouvez également récupérer toutes les listes statiques, les programmes ou les campagnes intelligentes qui incluent un prospect spécifique.
 
-La structure de réponse et les paramètres facultatifs correspondent à Obtenir les prospects par type de filtre, mais cette API n’accepte ni les `filterType` ni les `filterValues`.
+La structure de réponse et les paramètres facultatifs correspondent à Obtenir les prospects par type de filtre, mais cette API n’accepte ni `filterType` ni `filterValues`.
 
-Pour trouver l’identifiant de liste dans l’interface utilisateur de Marketo, accédez à la liste et inspectez son URL. En `https://app-****.marketo.com/#ST1001A1`, 1001 est la liste `id`.
+Pour trouver l’identifiant de liste dans l’interface utilisateur de Marketo, accédez à la liste et inspectez son URL. Dans `https://app-****.marketo.com/#ST1001A1`, 1001 est la liste `id`.
 
 ## Obtenir les programmes par ID de lead
 
@@ -923,7 +923,7 @@ GET /rest/v1/list/{listId}/leads.json?batchSize=3
 
 ## Obtenir des listes par ID de lead
 
-Le point d’entrée Get Lists by Lead Id prend un paramètre de chemin de `id` d’enregistrement de lead et renvoie chaque liste statique qui inclut le lead.
+Le point d’entrée Get Lists by Lead Id prend un paramètre de chemin d’accès d’enregistrement de lead `id` et renvoie chaque liste statique qui inclut le lead.
 
 ### Requête
 
@@ -961,13 +961,13 @@ GET /rest/v1/leads/{id}/listMembership.json?batchSize=3
 
 ## Programmes
 
-Récupérez l’appartenance à un programme de la même manière que l’appartenance à une liste. L’option Obtenir les prospects par ID de programme accepte les mêmes paramètres de requête facultatifs et nécessite le paramètre de chemin d’accès `programId`.
+Récupérez l’appartenance à un programme de la même manière que l’appartenance à une liste. L’option Get Leads by Program Id accepte les mêmes paramètres de requête facultatifs et nécessite le paramètre de chemin `programId`.
 
 Vous pouvez éventuellement transmettre un paramètre de champs contenant une liste de noms de champs séparés par des virgules. Si des champs sont omis, la réponse inclut `email`, `updatedAt`, `createdAt`, `lastName`, `firstName`, `membership` et `id`. Si un champ demandé n’est pas renvoyé, sa valeur est implicitement nulle.
 
 Chaque élément du tableau de résultats est un prospect avec un objet enfant appelé « appartenance ». Cet objet décrit la relation du prospect avec le programme demandé et inclut toujours `progressionStatus`, `acquiredBy`, `reachedSuccess` et `membershipDate`.
 
-Si le programme parent est un programme d&#39;engagement, les membres comprennent également des `stream`, des `nurtureCadence` et des `isExhausted` pour décrire la position et l&#39;activité du responsable dans ce programme.
+Si le programme parent est un programme d’engagement, l’abonnement inclut également `stream`, `nurtureCadence` et `isExhausted` pour décrire la position et l’activité du prospect dans ce programme.
 
 ### Requête
 
@@ -1041,7 +1041,7 @@ GET /rest/v1/leads/programs/{programId}.json?batchSize=3
 }
 ```
 
-Le point d’entrée Get Programmes by Lead Id prend un paramètre de chemin d’accès à l’ID d’enregistrement du prospect et renvoie chaque programme qui inclut le prospect. Utilisez les paramètres facultatifs `filterType` et `filterValues` pour filtrer par ID de programme.
+Le point d’entrée Get Programmes by Lead Id prend un paramètre de chemin d’accès à l’ID d’enregistrement du prospect et renvoie chaque programme qui inclut le prospect. Utilisez les paramètres facultatifs `filterType` et `filterValues` pour filtrer sur l’ID de programme.
 
 ### Requête
 
