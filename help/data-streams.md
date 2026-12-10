@@ -283,7 +283,7 @@ Pour configurer Adobe I/O, consultez [Configuration de flux de données de contr
 
 ### Configuration du flux de données d’audit des utilisateurs dans Marketo
 
-Le flux de données de contrôle de l’utilisateur est actuellement disponible dans le cadre des packages de performances avec les 3 autres flux de données. Pour plus d&#39;informations sur les packages, reportez-vous à la page de description du produit [](https://helpx.adobe.com/fr/legal/product-descriptions/adobe-marketo-engage---product-description.html) pour connaître les limites et les fonctionnalités du produit.
+Le flux de données de contrôle de l’utilisateur est actuellement disponible dans le cadre des packages de performances avec les 3 autres flux de données. Pour plus d&#39;informations sur les packages, reportez-vous à la page de description du produit [&#128279;](https://helpx.adobe.com/fr/legal/product-descriptions/adobe-marketo-engage---product-description.html) pour connaître les limites et les fonctionnalités du produit.
 
 ### Configuration d’Adobe I/O
 
