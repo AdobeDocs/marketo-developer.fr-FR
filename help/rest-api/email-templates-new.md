@@ -15,10 +15,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
-ht-degree: 8%
+source-wordcount: '1435'
+ht-degree: 7%
 ---
 # Modèles d’e-mail
 
@@ -26,7 +26,19 @@ Les modèles d’e-mail définissent la structure et la disposition réutilisabl
 
 Consultez la [référence de point d’entrée de modèle d’e-mail](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New)) pour le schéma d’API complet.
 
-Les modèles d’e-mail créés avec le nouveau concepteur d’e-mail peuvent apparaître dans les réponses de point d’entrée de modèle d’e-mail v1, comme [Obtenir des modèles d’e-mail](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Certains champs peuvent être nuls ou incomplets. Pour obtenir des détails complets sur les ressources, utilisez les points d’entrée de cet article. Pour répertorier des modèles d’e-mail, utilisez le point d’entrée de filtre [1&rbrace; (`GET /rest/asset/v2/emailtemplate/filter`).](#filter)
+Les modèles d’e-mail créés avec le nouveau concepteur d’e-mail apparaissent dans les réponses de point d’entrée de modèle d’e-mail v1, comme [Obtenir des modèles d’e-mail](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Certains champs sont nuls ou incomplets. Pour obtenir des détails complets sur les ressources, utilisez les points d’entrée de cet article. Pour répertorier des modèles d’e-mail, utilisez le point d’entrée de filtre [1&rbrace; (`GET /rest/asset/v2/emailtemplate/filter`).](#filter)
+
+Leur ressource `id` (par exemple, `699d693f27db741b95231274`) identifie les modèles d’e-mail. Utilisez cet identifiant dans le chemin d’accès et les champs suivants :
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+L’identifiant Marketo du modèle est renvoyé dans `externalId`.
+
+## En-têtes de requête
+
+Pour authentifier les requêtes, envoyez un jeton d’accès dans l’en-tête `Authorization`. Voir [Authentification](authentication.md) pour plus de détails. Les requêtes nécessitent également l’en-tête `x-app-type`, défini sur `marketo` :
 
 Les modèles d’e-mail sont identifiés par leur ressource `id` (par exemple, `699d693f27db741b95231274`). Utilisez cet identifiant dans le chemin d’accès et dans les champs suivants :
 

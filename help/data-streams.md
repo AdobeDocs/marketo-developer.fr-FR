@@ -12,18 +12,16 @@ role_v2:
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 3e6d310c5aec1a3435424fb122b71d825db5af0e
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
-source-wordcount: 1347
-ht-degree: 4%
-
+source-wordcount: '1506'
+ht-degree: 3%
 ---
-
 # Flux de données
 
 >[!NOTE]
 >
->Vous trouverez désormais les informations actuelles sur les flux de données à l’adresse [Utilisation des flux de données](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams#).
+>Pour obtenir les instructions de configuration actuelles de Adobe I/O Events, consultez [Utilisation des flux de données](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams). La configuration de la diffusion directe présentée plus loin sur cette page est distincte de l’enregistrement Adobe I/O Events.
 >
 
 Les flux de données diffusent d’importants volumes de données Marketo Engage vers des systèmes externes en temps quasi réel. Utilisez des données diffusées pour prendre des décisions opportunes, réaliser des campagnes ciblées, mettre en place des processus marketing externes et réaliser des audits.
@@ -34,7 +32,13 @@ Les flux de données offrent les avantages suivants :
 - Réduisez les alertes de limite d’API.
 - Diffuser des données sans exécuter d’exportations en bloc.
 
-Les flux de données sont disponibles pour ceux qui ont acheté un package [Marketo Engage Performance Tier](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835).
+Pour Adobe I/O Events, les [conditions préalables requises pour le flux de Marketo](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams-setting-up-ga-stream) nécessitent un abonnement Marketo Engage compatible IMS avec un package de niveau Performance ou Ultimate. Un compte de développeur ou d’administrateur système dans Adobe Experience Cloud est également requis. Contactez votre représentant Adobe pour confirmer l’éligibilité et demander l’activation.
+
+## Prise en main de Adobe I/O Events
+
+Pour vous inscrire aux événements d’activité de prospect dans Adobe Developer Console, suivez [Configurer le flux de données d’activité de prospect Marketo](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-lead-activity-data-stream-setup).
+
+Pour connaître les exigences relatives aux points d’entrée, consultez [Webhooks Adobe I/O Events](https://developer.adobe.com/events/docs/guides/). La configuration de diffusion directe présentée plus loin sur cette page n’est pas la procédure de configuration pour Adobe I/O Events.
 
 ## Flux de données d’activité du lead - Aperçu
 
@@ -44,12 +48,12 @@ Vous pouvez vous abonner à plus de 144 types d’activités.
 
 Le flux peut inclure les éléments suivants :
 
-1. Modifications de tous les champs de prospect et prospects nouvellement créés.
-1. Tous les types d’activité de prospect documentés.
-1. Leads supprimés.
-1. Tous les objets personnalisés de prospect, le cas échéant. Vous ne pouvez pas sélectionner des objets personnalisés individuels.
+- Modifications de tous les champs de prospect et prospects nouvellement créés.
+- Tous les types d’activité de prospect documentés.
+- Leads supprimés.
+- Tous les objets personnalisés de prospect, le cas échéant. Vous ne pouvez pas sélectionner des objets personnalisés individuels.
 
-Les cas d’utilisation courants incluent :
+Les cas d’utilisation les plus courants sont les suivants :
 
 - Alertes personnalisées : ajout de prospects présentant des conditions incohérentes à une liste. Le flux envoie l’activité Ajouter à la liste à un processus de suivi.
 - Modèles de machine learning : utilisez des informations sur les activités dans des modèles de notation externes, puis envoyez des notes à Marketo pour influencer les campagnes d’éducation ou d’autres processus.
@@ -108,7 +112,7 @@ Liste des événements d’audit d’utilisateur diffusés en continu :
 | Modèle de page de destination | approuver, cloner, créer, supprimer, draftCreate, draftDiscard, modifier, renommer, annuler l&#39;approbation |
 | Liste intelligente | cloner, créer, supprimer, modifier, exporter, modifier la configuration de la liste dynamique, renommer |
 | Dossier marketing | créer, modifier, supprimer |
-| Programme de fidélisation | cloner, créer, supprimer, modifier le canal, modifier la configuration du programme, modifier le flux du programme, modifier le jeton du programme, renommer |
+| Nurture program | cloner, créer, supprimer, modifier le canal, modifier la configuration du programme, modifier le flux du programme, modifier le jeton du programme, renommer |
 | Segment | créer, supprimer, modifier, renommer |
 | Segmentation | approuver, créer, supprimer, draftCreated, draftDiscarded, renommer, annuler l&#39;approbation |
 | Campagne intelligente | abandonner, activer, cloner, créer, désactiver, supprimer, modifier, modifier le planning de campagne, modifier l’action d’étape de flux, modifier la configuration de la liste dynamique, déplacer, renommer |
@@ -187,9 +191,11 @@ Exemple d’événement de notification :
 
 Les sections suivantes décrivent la configuration requise pour recevoir des données de chaque flux. Chaque flux nécessite la configuration du point d’entrée et le code d’intégration.
 
-### Flux de données d’activité du lead
+### Diffusion directe du flux de données de l’activité du lead
 
-Le flux d’activité de lead envoie les événements d’activité de lead avec abonnement présentant les caractéristiques suivantes :
+Cette section décrit l’ancienne intégration de diffusion directe, dans laquelle Adobe configure la diffusion vers votre point d’entrée REST. Pour les enregistrements Adobe I/O Events, utilisez plutôt [Prise en main de Adobe I/O Events](#get-started-with-adobe-io-events). Les caractéristiques de service et les options d’authentification ci-dessous décrivent la diffusion directe, et non Adobe I/O Events.
+
+La diffusion directe envoie les événements d’activité de prospect avec abonnement avec les caractéristiques de service suivantes :
 
 - Par défaut, les données sont transmises toutes les deux secondes.
 - Chaque abonnement utilise des lots de 100 à 500 enregistrements.
@@ -198,20 +204,20 @@ Le flux d’activité de lead envoie les événements d’activité de lead avec
 
 Pour implémenter le flux de données de l’activité du prospect :
 
-1. Exposez un point d’entrée HTTP qui peut recevoir des requêtes POST avec un corps JSON d’Internet public. Le flux de données des notifications push d’activité envoie des requêtes à :
+1. Exposez un point d’entrée HTTP qui peut recevoir des requêtes POST avec un corps JSON d’Internet public.
 1. Fournissez les éléments suivants à Adobe :
    1. Marketo Munchkin ID pour son abonnement
    1. URL du point d’entrée à l’étape 1
    1. Les types d&#39;activités qu&#39;ils souhaitent recevoir (liste complète ci-dessus)
    1. Moyen d’authentification permettant au client de vérifier que les demandes sont légitimes. Soit :
-      1. Une URL de fournisseur d’identité, un ID client et un secret client pour OAuth [authentification par informations d’identification client](https://www.oauth.com/oauth2-servers/access-tokens/client-credentials/)
+      1. Une URL de fournisseur d’identité, un ID client et un secret client pour l’authentification OAuth [des informations d’identification du client](https://www.oauth.com/oauth2-servers/access-tokens/client-credentials/)
       1. Jeton API pouvant être inclus dans les requêtes envoyées par le flux de données de l’activité du prospect dans un en-tête HTTP d’autorisation
 
 Adobe active le flux de données après réception des informations requises. Le point d’entrée commence alors à recevoir des données.
 
 Diagramme UML d’un appel de flux de données d’activité de lead type :
 
-![Diagramme Flux de données d’activité du lead](assets/lead-activity-data-stream.png)
+![Diagramme de flux de données d’activité de lead](assets/lead-activity-data-stream.png)
 
 Exemple de création de point d’entrée d’URL :
 
@@ -258,7 +264,7 @@ app.listen(port,()=>{
 })
 ```
 
-Consultez l’[exemple de consommateur de flux de données d’activité de lead](https://github.com/ihgrant/activity-stream-consumer-example) pour obtenir un exemple de code d’application.
+Consultez l’[Exemple de consommateur de flux de données d’activité de lead](https://github.com/ihgrant/activity-stream-consumer-example) pour obtenir un exemple de code d’application.
 
 ### Flux de données d’audit d’utilisateur et flux de données de notification
 
@@ -273,17 +279,17 @@ Les événements User Audit sont envoyés via Adobe I/O. Pour les utiliser avec 
    1. Cette étape nécessite une organisation Adobe
    1. Nécessite que l’utilisateur de l’organisation Adobe ait un rôle de développeur ou d’administrateur système
 
-Pour configurer Adobe I/O, voir [Configuration de flux de données de contrôle des utilisateurs Marketo avec Adobe I/O](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-user-audit-data-stream-setup#).
+Pour configurer Adobe I/O, consultez [Configuration de flux de données de contrôle des utilisateurs Marketo avec Adobe I/O](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-user-audit-data-stream-setup#).
 
 ### Configuration du flux de données d’audit des utilisateurs dans Marketo
 
-Le flux de données de contrôle de l’utilisateur est actuellement disponible dans le cadre des packages de performances avec les 3 autres flux de données. Pour plus d’informations sur les packages, reportez-vous à la [page de description du produit](https://helpx.adobe.com/fr/legal/product-descriptions/adobe-marketo-engage---product-description.html) pour connaître les limites et fonctionnalités du produit.
+Le flux de données de contrôle de l’utilisateur est actuellement disponible dans le cadre des packages de performances avec les 3 autres flux de données. Pour plus d&#39;informations sur les packages, reportez-vous à la page de description du produit [&#128279;](https://helpx.adobe.com/fr/legal/product-descriptions/adobe-marketo-engage---product-description.html) pour connaître les limites et les fonctionnalités du produit.
 
 ### Configuration d’Adobe I/O
 
 [Consultez Prise en main de Adobe I/O Events .](https://developer.adobe.com/runtime/docs/guides/getting-started/)
 
-Pour obtenir des instructions de base sur ce cas d’utilisation, à partir de [console.adobe.io](https://developer.adobe.com/console) :
+Pour obtenir des instructions de base sur ce cas d’utilisation, en commençant par [console.adobe.io](https://developer.adobe.com/console) :
 
 Lorsque vous y êtes invité, sélectionnez **[!UICONTROL Créer un projet]** ou **[!UICONTROL Ajouter un événement]**.
 
