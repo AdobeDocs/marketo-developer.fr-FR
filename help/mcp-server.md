@@ -232,7 +232,7 @@ Les valeurs d’en-tête enregistrées sont des informations d’identification,
 
 Pour ajouter le serveur à un projet à la place, omettez `-s user` et exécutez la commande à partir du répertoire du projet. Pour configurer le serveur manuellement, ajoutez les mêmes valeurs de serveur et d’en-tête sous `mcpServers` dans `.gemini/settings.json` ou `~/.gemini/settings.json`.
 
-Redémarrez la session et exécutez `/mcp` pour vérifier la connexion. Voir l’aide MCP de l’interface de ligne de commande Gemini [1}.](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}
+Redémarrez la session et exécutez `/mcp` pour vérifier la connexion. Voir l’aide MCP de l’interface de ligne de commande Gemini [1&rbrace;.](https://geminicli.com/docs/tools/mcp-server/){target="_blank"}
 
 >[!TAB VS Code avec Copilote GitHub]
 
